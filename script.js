@@ -133,3 +133,55 @@ function updatePetInfoInHtml() {
   $('.energy').text(pet_info['energy']);
   updateMoodColors();
 }
+// ===== Project 3: Console Logging Demos =====
+console.info("Info: Project 3 loaded");
+console.log("Log: page ready");
+
+console.warn("Warning: this is a demo warning");
+
+console.error("Error: something went wrong (demo)");
+
+const projects = [
+  { name: "Project 1", status: "Done", points: 100 },
+  { name: "Project 2", status: "Done", points: 100 },
+  { name: "Project 3", status: "In progress", points: 100 }
+];
+console.table(projects);
+
+console.group("Project Details");
+console.log("Course: CIT 384");
+console.log("Topic: Chrome DevTools");
+console.groupEnd();
+
+console.log(
+  "%cStyled message!",
+  "color: white; background: #0066cc; font-size: 18px; padding: 4px 8px; border-radius: 4px;"
+);
+// // ===== Browser-Logged Messages =====
+
+// // 404 Network Error
+// fetch("missing-file.json");
+
+// // Violation (slow click handler)
+// document.addEventListener("click", () => {
+//   const start = Date.now();
+//   while (Date.now() - start < 300) {}  // blocks the page for 300ms
+// });
+
+// // TypeError (keep this LAST, it stops the script)
+// const missing = document.getElementById("nonexistent");
+// missing.textContent = "Hello";
+
+// ===== Debugging Demo (intentional bug) =====
+function calculateTotal(prices) {
+  let total = 0;            // FIXED: now a number
+  for (let i = 0; i < prices.length; i++) {
+    total += prices[i];       // joins text instead of adding
+  }
+  return total;
+}
+
+document.getElementById("calcBtn").addEventListener("click", () => {
+  const result = calculateTotal([10, 20, 30]);
+  document.getElementById("calcOutput").textContent = "Total: " + result;
+});
